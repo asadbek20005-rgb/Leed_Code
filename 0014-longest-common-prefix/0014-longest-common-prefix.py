@@ -1,14 +1,15 @@
 class Solution:
     def longestCommonPrefix(self, strs: list[str]) -> str:
-        result = ""
         smallest_word = strs[0]
-        for i in strs:
-            if len(smallest_word) > len(i):
-                smallest_word = i
-        for j in range(len(smallest_word)):
-            for k in range(len(strs)):
-                if smallest_word[j] != strs[k][j]:
+        result = ""
+        for i in range(len(strs)):
+            if len(smallest_word) > len(strs[i]):
+                smallest_word = strs[i]
+        
+        for i in range(len(smallest_word)):
+            for j in range(len(strs)):
+                if smallest_word[i] != strs[j][i]:
                     return result
-            result += smallest_word[j]
-
+            
+            result += smallest_word[i]
         return result
